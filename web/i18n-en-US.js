@@ -331,8 +331,8 @@
     "CiteRev features"
   ],
   [
-    "版本 2.0 (20261025) · Web版",
-    "Version 2.0 (20261025) · Web"
+    "版本 2.0 (20261225) · Web版",
+    "Version 2.0 (20261225) · Web"
   ],
   [
     "引用审查基于规则设计，可能无法识别全部错误，请注意核对。",
@@ -529,8 +529,8 @@
     "Check in-text citations against your reference list"
   ],
   [
-    "2.0 (20261025) · Web版",
-    "2.0 (20261025) · Web"
+    "2.0 (20261225) · Web版",
+    "2.0 (20261225) · Web"
   ],
   [
     "功能简介",
@@ -5299,8 +5299,8 @@
     "About {1}"
   ],
   [
-    "Desktop {1} (20261025) 共同功能源：citerev-web 全文、格式和分布分析在本地完成。 主动开始真伪检查或报告核验时会连接 Crossref / OpenAlex。",
-    "Desktop {1} (20261025). Citation checks, format checks, and analytics run on your device. Source Verification sends reference details to Crossref and OpenAlex, including in reports."
+    "Desktop {1} (20261225) 共同功能源：citerev-web 全文、格式和分布分析在本地完成。 主动开始真伪检查或报告核验时会连接 Crossref / OpenAlex。",
+    "Desktop {1} (20261225). Citation checks, format checks, and analytics run on your device. Source Verification sends reference details to Crossref and OpenAlex, including in reports."
   ],
   [
     "访问官网",

@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/charlieliucc/citerev-web",
-  "baseCommit": "35967e8ac6e8edd4e75a149d063487a8e1e01349",
+  "baseCommit": "7fc633ee88c8b065249fca197a090c30777df286",
   "sourceDirty": false,
   "dirtyFiles": [],
-  "contentHash": "031bf41b9e365b8da8c85a33c49e4ee748dc4f0a0061d56034610ab1332516fa",
+  "contentHash": "8999581f3adaf867cfdce74bb363ff7c910ddf80415be9428cfaf18b3e395105",
   "files": [
     {
       "path": "JSON_RULE_GUIDE.en-US.md",
@@ -23,7 +23,7 @@
     },
     {
       "path": "about.html",
-      "sha256": "f396e4871addf46543653b1e72834cd11592a443a2bf054610b31391eeda386b"
+      "sha256": "e4358f1296a61b7b38f8d484bc1ae13623d1c305afca2bcc1b911c1d10643821"
     },
     {
       "path": "about.js",
@@ -91,7 +91,7 @@
     },
     {
       "path": "desktop-batch.html",
-      "sha256": "bc03896e9a0366a96b3dbffede0e590a31c31c6c0d07d05dd964b449e821f99b"
+      "sha256": "b91679ca6d1766630303f553a4257765de436bc6c9b23ccb6cec04f3c6997582"
     },
     {
       "path": "desktop-batch.js",
@@ -111,7 +111,7 @@
     },
     {
       "path": "distribution.html",
-      "sha256": "7f13c380a4dd958e6abe33a6827fce8f0ed5c7ef8a6dd583f2b33087ac215010"
+      "sha256": "e7860991b455af5bfe94e0ec2acf24953a96134e7e9653a47af20b6f840cc469"
     },
     {
       "path": "distribution.js",
@@ -147,15 +147,15 @@
     },
     {
       "path": "format-only.html",
-      "sha256": "a45d2fcc9fa4c2ec5f47162ec23cf0b40278755193f71c0200264d5a0c5ae1e6"
+      "sha256": "d70f9bd560cb2f549af6f52c140ce2d431069a43d442fbeebf6a02ca323b5ec6"
     },
     {
       "path": "full-check.html",
-      "sha256": "fa3b94d7864158305904312fe9c094a0a9b8955f363f0a0bdbc9a344d4fc2558"
+      "sha256": "35056bffacdd4eb2cdd278b21a6a0f916f6e29f8c29866117b6c4bf8ed73c534"
     },
     {
       "path": "i18n-en-US.js",
-      "sha256": "a1d1c507316d79806b1bb2f5d7d37b82135415723d90843b6d3d913d0262246c"
+      "sha256": "5156828fa8dd1cb4200464587073a35fb56b95ac530f9d4f25787df7dcc8193a"
     },
     {
       "path": "i18n.css",
@@ -167,7 +167,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "0905bad695f5821ed890a84ab5bfdec5c7e52bf9ceac29027402599d02a91c90"
+      "sha256": "046b89ec1f58c841547a68313d843d94710135d6d157f0e9e4bbc0c7e27f3bd2"
     },
     {
       "path": "journal-catalog-2025.js",
@@ -223,7 +223,7 @@
     },
     {
       "path": "report.html",
-      "sha256": "6dfd9d7ed781a2e6886fa341d48cbdc18ff9ec45ec9e2a84ec8b3ad240019809"
+      "sha256": "8021cfc0c02679c327ca0e064632999c3aa4e02b9d58076c74327bae890a035e"
     },
     {
       "path": "report.js",
@@ -291,7 +291,7 @@
     },
     {
       "path": "settings.html",
-      "sha256": "f5bbe4370880dc13df6af39abdbfb84edf73ba212d44be4f3f50d4c1a2e77e3e"
+      "sha256": "d806fcdd2340899dbdf97ec959ea889b431375aa35e5ae329a076a71b74be1b6"
     },
     {
       "path": "settings.js",
@@ -1067,7 +1067,7 @@
     },
     {
       "path": "verify.html",
-      "sha256": "7f6ed9be23f5bd182423475c6e7f063bbfb08b917887202ebae9d6e47677fbf9"
+      "sha256": "979482bb78f7884de5a3c257e86a4573a66eb45922bdc5f9c6ea70b287e392d8"
     },
     {
       "path": "workspace-bridge.js",

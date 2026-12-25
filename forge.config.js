@@ -6,7 +6,7 @@ module.exports = {
   outDir: process.env.CITEREV_DESKTOP_OUT_DIR || 'out',
   packagerConfig: {
     electronZipDir: cacheDirectory,
-    name: 'Citerev', executableName: 'citerev', appBundleId: 'com.ccliu.citationreviewer', asar: true, buildVersion: '20261025',
+    name: 'Citerev', executableName: 'citerev', appBundleId: 'com.ccliu.citationreviewer', asar: true, buildVersion: '20261225',
     icon: path.join(__dirname, 'assets', 'icon'), appCategoryType: 'public.app-category.productivity',
     extendInfo: { CFBundleDisplayName: 'Citerev', CFBundleName: 'Citerev', CFBundleDevelopmentRegion: 'en', LSHasLocalizedDisplayName: true },
     extraResource: ['en', 'zh', 'zh-Hans', 'zh-Hant'].map(locale => path.join(__dirname, 'assets', 'locales', `${locale}.lproj`)),

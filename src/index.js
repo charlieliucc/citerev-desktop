@@ -86,7 +86,7 @@ function buildMenu(win) {
     { type: 'separator' }, { role: process.platform === 'darwin' ? 'close' : 'quit' }
   ] }, { label: '编辑', submenu: [{ role: 'undo' }, { role: 'redo' }, { type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
   { label: '视图', submenu: [{ role: 'reload' }, { role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'togglefullscreen' }, ...(!app.isPackaged ? [{ role: 'toggleDevTools' }] : [])] },
-  { label: '帮助', submenu: [{ label: `关于 ${displayName}`, click: () => dialog.showMessageBox(win, dialogOptions({ message: displayName, detail: `Desktop ${app.getVersion().replace(/\.0$/, '')} (20261025)\n共同功能源：citerev-web\n全文、格式和分布分析在本地完成。\n主动开始真伪检查或报告核验时会连接 Crossref / OpenAlex。` })) },
+  { label: '帮助', submenu: [{ label: `关于 ${displayName}`, click: () => dialog.showMessageBox(win, dialogOptions({ message: displayName, detail: `Desktop ${app.getVersion().replace(/\.0$/, '')} (20261225)\n共同功能源：citerev-web\n全文、格式和分布分析在本地完成。\n主动开始真伪检查或报告核验时会连接 Crossref / OpenAlex。` })) },
     { label: '访问官网', click: () => shell.openExternal('https://charlieliucc.github.io/citerev/') }] });
   const roles={about:'关于 '+displayName,hide:'隐藏 '+displayName,hideOthers:'隐藏其他',unhide:'全部显示',quit:'退出',close:'关闭',undo:'撤销',redo:'重做',cut:'剪切',copy:'复制',paste:'粘贴',selectAll:'全选',reload:'重新加载',resetZoom:'实际大小',zoomIn:'放大',zoomOut:'缩小',togglefullscreen:'切换全屏',toggleDevTools:'开发者工具'};
   function translate(items){for(const item of items){if(item.label)item.label=t(item.label);else if(roles[item.role])item.label=t(roles[item.role]);if(item.submenu)translate(item.submenu);}}

@@ -100,7 +100,7 @@ npm run make:mac:x64        # macOS x64
 
 应用和安装包图标来自共同源 `web/logo.png`，原生资源为 `assets/icon.icns`、含 7 个尺寸的 `assets/icon.ico` 及窗口/Dock 使用的 PNG。在 macOS 更新 logo 后运行 `npm run icons` 重新生成，并将原生图标纳入版本控制。
 
-构建产物位于 `out/make/`；Windows 输出 ZIP 和 Squirrel 安装程序，macOS 输出 ZIP 和 DMG。设置 `CITEREV_WINDOWS_ZIP_ONLY=1` 可跳过 Squirrel，只生成 Windows ZIP。`.github/workflows/desktop-build.yml` 在推送及拉取请求时检查源码，手动触发时才构建并保存产物。macOS 上为 x64 打包不等于已在 Intel Mac 上验证运行。
+构建产物位于 `out/make/`；Windows 输出 ZIP 和 Squirrel 安装程序，macOS 输出 ZIP 和 DMG。设置 `CITEREV_WINDOWS_ZIP_ONLY=1` 可跳过 Squirrel，只生成 Windows ZIP。`.github/workflows/desktop-build.yml` 在推送及拉取请求时检查源码，手动触发时构建并保存产物。推送与 package.json 版本匹配的 vX.Y.Z 标签会构建并校验三份文件，再使用 releases/X.Y.Z.md 创建 GitHub Release。普通分支推送不会发布安装包。macOS 上为 x64 打包不等于已在 Intel Mac 上验证运行。
 
 位于 iCloud / 文件提供器同步目录时，可设置 `CITEREV_DESKTOP_OUT_DIR=/private/tmp/citerev-desktop-build` 在非同步位置构建，避免 Finder 扩展属性破坏签名校验。
 

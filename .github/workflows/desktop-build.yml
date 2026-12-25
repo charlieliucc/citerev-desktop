@@ -2,6 +2,8 @@ name: Build CiteRev Desktop
 on:
   workflow_dispatch:
   push:
+    branches: [main]
+    tags: ["v*.*.*"]
   pull_request:
 permissions:
   contents: read
@@ -31,13 +33,64 @@ jobs:
       - run: npm ci
       - run: npm run verify:web
       - run: npm test
-      - if: github.event_name == 'workflow_dispatch'
+      - if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+        env:
+          CITEREV_WINDOWS_ZIP_ONLY: '1'
         run: npm run make -- --platform=${{ matrix.platform }} --arch=${{ matrix.arch }}
-      - if: github.event_name == 'workflow_dispatch'
+      - if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          set -eu
+          version=$(node -p "require('./package.json').version")
+          mkdir release
+          if [[ "${{ matrix.platform }}" == win32 ]]; then
+            file=$(find out/make -name '*.zip' -type f)
+            7z t "$file" > /dev/null
+            cp "$file" "release/CiteRev-Windows-x64-$version.zip"
+          else
+            file=$(find out/make -name '*.dmg' -type f)
+            hdiutil verify "$file"
+            mount=$(mktemp -d)
+            hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$file"
+            trap 'hdiutil detach "$mount"' EXIT
+            app=$(find "$mount" -maxdepth 1 -name '*.app' -type d)
+            test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "$version"
+            binary=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+            arch="${{ matrix.arch }}"
+            lipo -verify_arch "${arch/x64/x86_64}" "$app/Contents/MacOS/$binary"
+            cp "$file" "release/CiteRev-macOS-$arch-$version.dmg"
+          fi
+      - if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@v4
         with:
           name: CiteRev-${{ matrix.platform }}-${{ matrix.arch }}
-          path: |
-            out/make/**
-            web-source.json
+          path: release/*
+          compression-level: 0
           if-no-files-found: error
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: desktop
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: CiteRev-*
+          path: release
+          merge-multiple: true
+      - name: Publish verified desktop files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
+          node -e "if(require('./web-source.json').sourceDirty !== false) process.exit(1)"
+          cd release
+          files=("CiteRev-Windows-x64-$version.zip" "CiteRev-macOS-arm64-$version.dmg" "CiteRev-macOS-x64-$version.dmg")
+          sha256sum "${files[@]}" > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "CiteRev $version" --notes-file "../releases/$version.md" "${files[@]}" SHA256SUMS.txt
