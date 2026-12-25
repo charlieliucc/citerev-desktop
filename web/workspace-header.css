@@ -1,0 +1,103 @@
+/* Primary navigation has its own scale; document tools remain secondary. */
+.cr-ui .workspace-header-e.cr-topbar{display:flex;align-items:center;flex-wrap:nowrap;gap:1.25rem;min-height:72px;padding:0.6875rem 1.5rem;border-bottom:1px solid var(--ui-line);background:rgba(251,251,253,.96);overflow:visible;isolation:isolate}
+.workspace-header-icon{width:17px;height:17px;flex:none;vertical-align:middle}
+.workspace-home-logo{display:block;width:32px;height:32px;flex:none;border-radius:9px;object-fit:cover;box-shadow:0 1px 5px #0868d91c}
+.workspace-home-brand{display:inline!important;font-size:1rem;font-weight:650;letter-spacing:-.02em;color:var(--ui-ink)}
+.workspace-home-caption{color:var(--ui-muted);font-size:0.75rem;font-weight:400}
+.workspace-header-e .workspace-home{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;flex:none;min-height:44px;padding:0.375rem 0.5rem;border:0;border-radius:7px;background:transparent;color:var(--ui-muted);font:550 0.8125rem/1.4 var(--ui-font);cursor:pointer;white-space:nowrap}
+.workspace-header-e .workspace-home:hover{background:#ededf2;color:var(--ui-ink)}
+.workspace-header-e .workspace-home.active{background:var(--ui-soft);color:var(--ui-accent)}
+.cr-ui .workspace-header-e .workspace-nav{display:flex;flex:0 0 auto;align-items:center;justify-content:flex-start;gap:0.25rem;width:auto;max-width:none;min-width:0;margin:0;padding:0.25rem;border:0;border-radius:12px;background:transparent;overflow-x:auto;scrollbar-width:none}
+.workspace-header-e .workspace-nav>:first-child,.workspace-header-e .workspace-nav>:last-child{margin:0}
+.cr-ui .workspace-header-e .workspace-tab{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;margin:0;padding:0.5625rem 1rem;font:550 0.9375rem/1.4 var(--ui-font);border-radius:9px;color:#505058;transition:background-color 120ms ease,color 120ms ease}
+.cr-ui .workspace-header-e .workspace-tab:hover{background:#ededf2;color:var(--ui-ink)}
+.cr-ui .workspace-header-e .workspace-tab.active{background:var(--ui-soft);color:var(--ui-accent);font-weight:650;box-shadow:none}
+.cr-ui .workspace-header-e .workspace-tab:active{background:#dfeafa}
+.workspace-header-e .workspace-home:active,.workspace-header-e .workspace-header-icon-button:active{background:#e7e7ee}
+.workspace-header-e .workspace-tab-short{display:none}
+.workspace-header-e .workspace-document{display:block;flex:1 1 100px;min-width:0;max-width:none;margin:0}
+.workspace-header-e .workspace-document:has(.workspace-file-name[hidden]){display:none}
+.workspace-header-e .workspace-file-name{display:flex;justify-content:flex-start;height:24px;color:var(--ui-muted);font-size:0.75rem;font-weight:400}
+.workspace-header-e .workspace-file-icon{display:none}
+.workspace-header-actions{position:relative;display:flex;align-items:center;gap:0.25rem;flex:none;min-width:0;margin-left:auto}
+.workspace-header-e details{position:relative;flex:none}
+.workspace-header-e summary{list-style:none;cursor:pointer;user-select:none}
+.workspace-header-e summary::-webkit-details-marker{display:none}
+.workspace-header-e .workspace-header-icon-button{position:relative;display:flex;align-items:center;justify-content:center;width:36px;min-height:36px;padding:0.5rem;border:0;border-radius:6px;color:var(--ui-muted);background:transparent}
+.workspace-header-e .workspace-header-icon-button:hover,.workspace-header-e details[open]>.workspace-header-icon-button{background:#ededf2;color:var(--ui-ink)}
+.workspace-header-popup{position:absolute;top:calc(100% + 10px);right:0;z-index:40;width:min(300px,calc(100vw - 24px));max-height:calc(100dvh - 76px);overflow:auto;padding:0.4375rem;border:1px solid #dcdce5;border-radius:10px;background:#fff;box-shadow:0 10px 35px #26263824;overscroll-behavior:contain;color:var(--ui-ink);font-size:0.8125rem;line-height:1.6;text-align:left}
+.cr-ui .workspace-header-e .workspace-subnav{display:block!important;min-height:0;width:auto;margin:0;padding:0.3125rem 0;border:0;background:transparent;box-shadow:none;backdrop-filter:none;overflow:visible}
+.cr-ui .workspace-header-e .workspace-actions{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0.125rem;width:100%;margin:0;padding:0}
+.workspace-header-e #workspaceReviewMenuGroup:empty{display:none}
+.cr-ui .workspace-header-e :is(.workspace-actions button,.workspace-menu-item,.desktop-review-actions button){display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:32px;height:auto;margin:0;padding:0.4375rem 0.625rem;border:0;border-radius:6px;background:transparent;color:var(--ui-ink);font:400 0.75rem/1.5 var(--ui-font);box-shadow:none;text-align:left;cursor:pointer;white-space:normal}
+.cr-ui .workspace-header-e :is(.workspace-actions button,.workspace-menu-item,.desktop-review-actions button):hover:not(:disabled){background:#f0f1f5;transform:none}
+.cr-ui .workspace-header-e .workspace-menu-content button:active:not(:disabled){background:#e7e7ec;transform:none}
+.cr-ui .workspace-header-e .workspace-menu-content button:focus-visible{outline:2px solid var(--ui-accent);outline-offset:-2px}
+.cr-ui .workspace-header-e #workspaceClear{color:#aa4747}
+.cr-ui .workspace-header-e .workspace-actions button:disabled{opacity:.45;cursor:default}
+.workspace-header-e .workspace-menu-separator{height:1px;margin:5px 0;background:#ededf2}
+.workspace-header-e :is(.workspace-menu-item.active,.workspace-menu-item[aria-current="page"]){color:var(--ui-accent);background:var(--ui-soft)}
+/* Reset placement inherited from the former toolbar, including its narrow-width rules. */
+.cr-ui .workspace-header-e .desktop-review-actions{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;grid-column:auto;grid-row:auto;justify-self:stretch;width:100%;min-width:0;gap:0;padding:0;margin:0;border:0}
+.cr-ui .workspace-header-e .desktop-review-status{display:block;width:100%;max-width:none;min-width:0;margin:0;padding:0 0.625rem 0.4375rem;color:var(--ui-muted);font:400 0.6875rem/1.5 var(--ui-font);white-space:normal;overflow:visible;overflow-wrap:anywhere;text-align:left;text-overflow:clip}
+.workspace-unsaved-dot{position:absolute;right:4px;top:4px;width:5px;height:5px;background:#c38b29;border-radius:50%}
+.cr-ui .workspace-header-e .workspace-header-start{display:inline-flex;align-items:center;justify-content:center;gap:0.375rem;flex:none;min-height:36px;height:36px;margin:0;padding:0.4375rem 0.75rem;border:0;border-radius:6px;background:var(--ui-accent);color:#fff;font:550 0.8125rem/1.4 var(--ui-font);box-shadow:none;white-space:nowrap;cursor:pointer}
+.workspace-header-start .workspace-action-check{display:none}
+.workspace-header-start[data-check-state="complete"] .workspace-action-check{display:block}
+.workspace-header-start[data-check-state="complete"] .workspace-action-arrow{display:none}
+.cr-ui .workspace-header-e .workspace-header-start[data-check-state="complete"]{color:#5f7968;background:transparent;font-weight:400}
+.cr-ui .workspace-header-e .workspace-header-start[data-check-state="complete"]:hover{background:#edf2ee;color:#466550}
+.cr-ui .workspace-header-e .cr-file-safety{display:block;position:static;min-height:0;max-width:none;width:100%;margin:0;padding:0;border:0;background:transparent;color:var(--ui-muted);text-align:left}
+.cr-ui .workspace-header-e .cr-file-safety .cr-file-safety-content{display:block;max-width:none;width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--ui-muted);font-size:0.75rem;line-height:1.8}
+.cr-ui .workspace-header-e .cr-file-safety strong,.cr-ui .workspace-header-e .cr-file-safety[data-network="false"] strong{display:block;margin-bottom:4px;color:var(--ui-ink);font-size:0.8125rem}
+.workspace-header-e .cr-file-safety-icon{display:none}
+.workspace-network-notice{position:sticky;top:var(--cr-navigation-height,72px);z-index:19;display:flex;align-items:center;justify-content:center;gap:0.5rem;flex:none;margin:0;padding:0.4375rem 1rem;border-bottom:1px solid #ebdfc4;background:#fff8ea;color:#8c651f;font:400 0.75rem/1.5 var(--ui-font)}
+.workspace-network-notice .workspace-header-icon{width:15px;height:15px}
+.workspace-header-e [hidden],.workspace-network-notice[hidden]{display:none!important}
+body.settings-active>.workspace-network-notice{display:none}
+@media(max-width:1000px){
+  .cr-ui .workspace-header-e.cr-topbar{gap:0.75rem;min-height:64px;padding:0.4375rem 1rem}
+  .workspace-header-e .workspace-tab-long{display:none}
+  .workspace-header-e .workspace-tab-short{display:inline}
+  .workspace-home-caption{display:none}
+  .cr-ui .workspace-header-e .workspace-tab{padding:0.5625rem 0.75rem;font-size:0.875rem}
+  .workspace-header-e .workspace-header-start[data-check-state="complete"] .workspace-header-action-label{display:none}
+  .cr-ui .workspace-header-e .workspace-header-start[data-check-state="complete"]{width:36px;padding:0.5rem}
+}
+@media(max-width:600px){
+  .cr-ui .workspace-header-e.cr-topbar{gap:0.375rem;min-height:56px;padding:0.3125rem 0.5rem}
+  .workspace-header-e .workspace-home{width:auto;min-height:30px;padding:0;gap:0.3125rem}
+  .workspace-header-e .workspace-home>span{display:none}
+  .workspace-home-logo{width:25px;height:25px;border-radius:7px}
+  .workspace-home-brand{font-size:0.75rem}
+  .workspace-header-e .workspace-document{display:none}
+  .cr-ui .workspace-header-e .workspace-nav{flex:1 1 auto;max-width:none;gap:0.0625rem;justify-content:space-between;padding:0.125rem}
+  .cr-ui .workspace-header-e .workspace-tab{flex:1 0 auto;min-height:40px;padding:0.5rem 0.375rem;font-size:0.75rem;border-radius:7px}
+  .workspace-header-actions{gap:0.125rem}
+  .workspace-header-e .workspace-header-icon-button{width:28px;min-height:30px}
+  .cr-ui .workspace-header-e .workspace-header-start{width:28px;min-height:30px;height:30px;padding:0.3125rem;gap:0}
+  .workspace-header-e .workspace-header-action-label{display:none}
+  .workspace-network-notice{padding:0.4375rem 0.75rem;font-size:0.6875rem;align-items:flex-start}
+  .workspace-network-notice .workspace-header-icon{margin-top:1px}
+}
+@media(pointer:coarse){
+  .cr-ui .workspace-header-e .workspace-menu-content button{min-height:44px}
+  .workspace-header-e .workspace-home,.workspace-header-e .workspace-header-icon-button,.cr-ui .workspace-header-e .workspace-tab,.cr-ui .workspace-header-e .workspace-header-start{min-height:44px;height:auto}
+  .cr-ui .workspace-header-e.cr-topbar{padding-block:0.5rem}
+}
+@media(max-width:420px){.cr-ui .workspace-header-e .workspace-header-start[data-check-state="complete"]{display:none}}
+@media(max-width:360px){.cr-ui .workspace-header-e .workspace-tab{padding-inline:0.125rem}.workspace-home-brand{font-size:0.6875rem}.workspace-header-e .workspace-home{gap:0.25rem}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.cr-ui .workspace-header-e.cr-topbar{background:#fbfbfd;backdrop-filter:none}}
+@media(prefers-contrast:more){.workspace-header-e .workspace-nav{border:1px solid #95959e}.workspace-header-e .workspace-header-popup{border-color:#777780}}
+@media(prefers-reduced-motion:reduce){.cr-ui .workspace-header-e .workspace-tab{transition:none}}
+@media print{.workspace-header-e,.workspace-network-notice{display:none!important}}
+
+/* A clear menu affordance and a single, concise file-safety line. */
+.workspace-header-e .workspace-document-menu>.workspace-header-icon-button{width:2.75rem;min-width:44px;min-height:44px;color:#505058;background:transparent;border-radius:.625rem;box-shadow:none}
+.workspace-header-e .workspace-document-menu>.workspace-header-icon-button:hover,.workspace-header-e .workspace-document-menu[open]>.workspace-header-icon-button{background:#ededf2;color:var(--ui-ink);box-shadow:none}
+.workspace-header-e .workspace-document-menu>.workspace-header-icon-button:active{background:#e0e0e7;transition:none}
+.workspace-header-e .workspace-more-icon{width:1.25rem;height:1.25rem}
+.workspace-header-e .workspace-menu-security{padding:.625rem;margin-bottom:.3125rem;border-bottom:1px solid var(--ui-line)}
+.cr-ui .workspace-header-e .workspace-menu-security .cr-file-safety-content{display:flex;align-items:baseline;flex-wrap:wrap;gap:0;font-size:.75rem;line-height:1.6}
+.cr-ui .workspace-header-e .workspace-menu-security .cr-file-safety strong{display:inline;margin:0;font-size:inherit;font-weight:550}
+.workspace-menu-security .cr-file-safety-copy::before{content:'·';margin-inline:.375rem}

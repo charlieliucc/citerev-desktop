@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <script src="desktop-bridge.js"></script>
+  <script src="i18n-en-US.js?v=20261101-flagged1"></script>
+  <script src="i18n.js?v=20261025-consistency-name1"></script>
+  <script src="ui-interactions.js?v=20261025-apple-refinement1"></script>
+  <link rel="stylesheet" href="i18n.css?v=20261023-nav-scroll1">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.crossref.org https://api.openalex.org; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; frame-src 'none'; object-src 'none'; media-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>引用审查网页版 CiteRev Web</title>
+  <link rel="stylesheet" href="common.css?v=20261026-comment-header1">
+  <link rel="stylesheet" href="nav.css?v=20261023-nav-scroll1">
+  <link rel="stylesheet" href="review-export.css?v=20261023-export-i18n">
+  <link rel="stylesheet" href="review-modes.css?v=20261025-apple-refinement1">
+  <link rel="stylesheet" href="compact-review.css?v=20261025-apple-refinement1">
+  <link rel="stylesheet" href="notice.css?v=20261006-notice3">
+  <script src="notice.js?v=20261006-notice3"></script>
+  <link rel="stylesheet" href="file-safety.css?v=20261024-inset1">
+  <script src="file-safety.js?v=20261025-review-actions8"></script>
+  <link rel="stylesheet" href="file-drop.css?v=20261006-drop1">
+  <script src="file-drop.js?v=20261006-drop1"></script>
+  <link rel="stylesheet" href="ui-system.css?v=20261026-comment-header1">
+  <link rel="stylesheet" href="decision-basis.css?v=20261101-flagged1">
+</head>
+<body class="cr-ui cr-ui--review">
+
+  <script src="nav.js?v=20261025-consistency-name1"></script>
+
+  <div class="subnav">
+    <div class="td-actions"><span class="action-group" aria-label="文档操作">
+      <button class="td-btn" id="btnImport">导入 Word / PDF</button>
+      <span class="file-name" id="fileName" hidden></span>
+      <button class="td-btn" id="btnClear">清空</button>
+      </span><span class="action-separator" aria-hidden="true"></span><span class="action-group" aria-label="检测操作">
+
+      <button class="td-btn dark" id="btnDeep">分析文献分布</button>
+      </span><span class="action-separator" aria-hidden="true"></span><span class="action-group" aria-label="页面设置">
+      <a class="td-btn" href="about.html">关于</a>
+      </span>
+      <input type="file" id="fileInput" accept=".docx,.pdf,application/pdf" style="display:none" />
+    </div>
+  </div>
+
+  <div class="td-layout">
+    <!-- 左侧：文档（正文 + 参考文献列表） -->
+    <div class="td-doc-pane">
+      <div class="review-runbar" id="reviewRunbar" data-check-state="ready" aria-busy="false">
+        <button class="td-btn review-home-button" id="btnReviewBack" type="button" title="返回首页" aria-label="返回首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg><span>返回</span></button>
+        <div class="review-runbar-copy"><strong id="reviewRunMode" translate="no">当前检查</strong><span id="reviewRunStatus" role="status" aria-live="polite" data-i18n-source>按当前设置检查</span></div>
+        <div class="review-runbar-actions">
+          <button class="td-btn review-home-button" id="btnReviewClear" type="button" title="清空并返回首页" aria-label="清空并返回首页">清空</button>
+          <button class="td-btn primary review-run-button" id="btnCheck" type="button" disabled>开始检查</button>
+        </div>
+      </div>
+      <div class="td-doc-scroll">
+        <div class="td-page" id="docPage">
+          <div class="review-detail-header">
+          <div class="doc-title">点击右上角导入，或在下方粘贴</div>
+          <div class="doc-sub">左侧为导入的正文与参考文献列表；右侧以批注形式标注问题之处。点击高亮文字或批注卡片可互相跳转。</div>
+
+          <div data-review-options data-review-compact></div>
+          </div>
+          <!-- 编辑输入区 -->
+          <div id="editArea">
+            <div id="bodyGroup">
+              <div class="body-group-head">
+                <label>正文（含文中引用）</label>
+                <button class="td-btn small" id="btnExample">填入示例</button>
+              </div>
+              <textarea id="txtBody" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="把论文正文粘贴到这里…"></textarea>
+            </div>
+
+            <label>参考文献列表（每段一条，可保留斜体）</label>
+            <div class="ref-toolbar" aria-label="格式工具栏">
+              <button class="td-btn small" id="btnItalic" title="斜体 (Cmd/Ctrl+I)"><em>I</em></button>
+              <button class="td-btn small" id="btnBold" title="加粗 (Cmd/Ctrl+B)"><strong>B</strong></button>
+              <button class="td-btn small" id="btnUnderline" title="下划线 (Cmd/Ctrl+U)"><span style="text-decoration:underline">U</span></button>
+              <span class="sep" role="separator"></span>
+              <button class="td-btn small" id="btnClearFormat" title="清除格式">清除格式</button>
+              <button class="td-btn small" id="btnPastePlain" title="将剪贴板内容以纯文本粘贴">粘贴纯文本</button>
+            </div>
+            <div class="hint">每行/每段 1 条参考文献。建议从 Word/Google Docs 直接复制（斜体可保留）：引用一致性检查核对引用对应关系；格式检查和自定义中的格式项按设置中所选规则判断。导入 Word / PDF 会自动拆分正文与参考文献并保留可识别的斜体。</div>
+            <div id="editor" contenteditable="true" spellcheck="false" data-placeholder="在这里粘贴参考文献（每行一条）…
+  示例：Wang, H., & Li, M. (2021). Title. Journal, 1(2), 1–10."></div>
+          </div>
+
+          <!-- 审阅视图（渲染后的文档 + 高亮） -->
+          <div id="docView" hidden>
+      <div class="review-toolbar-stack" id="reviewToolbarStack" data-source-ui>
+      <div class="doc-view-bar" id="reviewToolbar" role="group" aria-label="原文审阅操作" hidden>
+        <button class="td-btn small review-edit-action" id="btnEditBack" type="button" title="← 编辑" aria-label="← 编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg><span>← 编辑</span></button>
+        <div class="review-source-controls" id="reviewSourceControls"></div>
+        <div class="review-reading-actions" id="reviewReadingActions">
+          <button class="td-btn small review-label-action" id="btnJumpReferences" type="button" title="转至参考文献列表" aria-label="转至参考文献列表" disabled><span>转至参考文献列表</span></button>
+          <button class="td-btn small review-icon-action" id="btnSearchSource" type="button" title="搜索原文" aria-label="搜索原文" aria-expanded="false" aria-controls="sourceSearchBar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="review-action-label">搜索</span></button>
+        </div>
+        <div class="source-search-bar" id="sourceSearchBar" hidden>
+          <input id="sourceSearchInput" type="search" placeholder="搜索原文…" aria-label="搜索原文" autocomplete="off" />
+          <span id="sourceSearchStatus" class="source-search-status" role="status" aria-live="polite">输入关键词</span>
+          <button class="td-btn small" id="sourceSearchPrev" type="button" aria-label="上一处匹配" title="上一处（Shift+Enter）" disabled>↑</button>
+          <button class="td-btn small" id="sourceSearchNext" type="button" aria-label="下一处匹配" title="下一处（Enter）" disabled>↓</button>
+          <button class="td-btn small" id="sourceSearchClose" type="button" aria-label="关闭搜索" title="关闭（Esc）">×</button>
+        </div>
+      </div>
+      </div>
+            <div class="doc-section" id="docBody"></div>
+            <div class="doc-refs-title">参考文献</div>
+            <ol class="doc-refs" id="docRefs"></ol>
+          </div>
+        </div>
+        <div id="pageStatus" class="page-status" hidden>
+          <span id="renderedPageStatus" hidden>渲染页：第 <b id="curRenderedPage">1</b> 页 / 共 <b id="totRenderedPage">1</b> 页</span>
+          <span id="estimatedPageStatus" hidden>原文件推测：第 <b id="curPage">1</b> 页 / 共 <b id="totPage">1</b> 页</span>
+          <span id="estimatedPageNote" class="ps-note" hidden>（依据 DOCX 分页记录，仅供参考）</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 右侧：批注 -->
+    <aside class="td-comments" id="commentsPanel">
+      <div class="mobile-comments-resize" id="mobileCommentsResize" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="调整批注面板高度" title="上下拖动调整高度；方向键微调，Home 最小，End 最大"><span aria-hidden="true"></span></div>
+      <div class="cm-header">
+        <span data-comments-label data-i18n-source>批注</span>
+        <span class="cm-count" id="cmCount">0</span>
+        <button type="button" class="td-btn small cm-export" title="选择 Word 或 PDF，导出当前检查的全部批注" id="btnExportIssues" disabled>导出所有批注</button>
+        <button type="button" class="mobile-comments-close" id="mobileCommentsClose" aria-label="关闭批注" title="关闭批注"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="cm-list" id="cmList"></div>
+    </aside>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="sf-copy">
+      <span>© 2026 Charlieliucc</span>
+      <span class="sf-ver cr-version">版本 2.0 (20261025) · Web版</span>
+      <span>引用审查基于规则设计，可能无法识别全部错误，请注意核对。</span>
+    </div>
+    <a class="sf-site" href="https://charlieliucc.github.io/citerev/" target="_blank" rel="noopener">访问官网 ↗</a>
+  </footer>
+
+  <!-- 深度分析弹窗 -->
+  <div id="deepModal" class="deep-modal" hidden>
+    <div class="deep-modal-mask"></div>
+    <div class="deep-modal-box">
+      <div class="deep-modal-head">
+        <span>文献分布</span>
+        <button class="td-btn small" id="btnDeepClose">关闭</button>
+      </div>
+      <div class="deep-modal-body" id="deepBody"></div>
+    </div>
+  </div>
+
+  <div id="importMsg" class="cr-notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <!-- 手机端：批注抽屉开关 -->
+  <button class="mobile-comments-toggle" id="mobileCommentsToggle" type="button" aria-label="显示批注">
+    <span data-comments-label data-i18n-source>批注</span><span class="badge" id="mobileCmCount">0</span>
+  </button>
+
+  <script src="./vendor/docxjs/jszip.min.js"></script>
+  <script src="./vendor/docxjs/docx-preview.min.js"></script>
+  <script src="./docx-import.js?v=20261019-review-session1"></script>
+  <script src="./docx-viewer.js?v=20261023-reference-backlinks1"></script>
+<script src="citation-tokens.js?v=20261219-citations1"></script>
+  <script src="./reference-splitter.js?v=20261219-citations1"></script>
+  <script src="./pdf-import.js?v=20261219-citations1"></script>
+  <script src="vendor/dompurify/purify.min.js?v=3.4.17"></script>
+<script src="rich-text.js?v=20261025-rich-paste1"></script>
+<script src="./citation-core.js?v=20261026-journal-date1"></script>
+  <script src="./apa7-citation-rules.js?v=20261026-secondary-source1"></script>
+  <script src="consistency-engine.js?v=20261219-citations1"></script>
+<script src="review-session.js?v=20261025-rich-paste1"></script>
+<script src="citation-analysis.js?v=20261219-citations1"></script>
+<script src="reference-backlinks.js?v=20261023-reference-backlinks2"></script>
+<script src="citation-reader.js?v=20261025-apple-refinement1"></script>
+<script src="report-engine.js?v=20261101-flagged1"></script>
+<script src="vendor/tinyld/tinyld.js?v=1.3.4"></script>
+<script src="review-modes.js?v=20261026-figure-table1"></script>
+<script>if(new URLSearchParams(location.search).get("checks")==="format")CitationReview.useLegacyFormat();</script>
+<script src="rule-profile.js"></script>
+<script src="rule-storage.js?v=20261011-settings1"></script>
+<script src="rule-runtime.js?v=20261026-figure-table1"></script>
+  <script src="./document-search.js?v=20261026-language-search1"></script>
+  <script src="review-editor.js?v=20261025-apple-refinement1"></script>
+  <script src="review-export.js?v=20261026-language-search1"></script>
+  <script src="review-export-docx.js?v=20261025-multilingual-format1"></script>
+  <script src="review-actions.js?v=20261025-apple-refinement1"></script>
+  <script src="decision-basis.js?v=20261101-flagged1"></script>
+  <script src="./app.js?v=20261101-flagged1"></script>
+
+<!-- 关于（与 macOS 版本关于页内容一致） -->
+<div class="about-overlay" id="aboutOverlay">
+  <div class="about-modal" role="dialog" aria-modal="true" aria-label="关于">
+    <div class="about-head">
+      <button class="about-close" id="aboutClose" aria-label="关闭">×</button>
+      <div class="title">关于</div>
+      <span style="width:34px"></span>
+    </div>
+    <div class="about-body">
+      <div class="about-brand">
+        <img class="logo" src="logo.png" alt="logo" />
+        <div class="name">CiteRev Web</div>
+        <div class="sub">引用与参考文献一致性校对工具</div>
+        <div class="ver">2.0 (20261025) · Web版</div>
+      </div>
+
+      <div class="about-section">
+        <h4>功能简介</h4>
+        <p>自动扫描导入或粘贴的论文<strong>文中引用</strong>与<strong>参考文献列表</strong>，识别引用一致性、格式与结构问题并汇总，支持按分类筛选、在原 Word / PDF 中定位、按次数 / 年份 / 期刊等维度统计。Web 提供<strong>引用一致性检查、引用格式检查、自定义检查</strong>；引用一致性检查自动识别主要引用体系并核对对应关系。</p>
+      </div>
+
+      <div class="about-section">
+        <h4>主要检测的问题</h4>
+        <ul>
+          <li>文中引用的作者 / 年份与参考文献列表是否匹配、是否缺失或未被引用</li>
+          <li>et al. 使用是否恰当、是否足够作者以消除同作者同年份歧义</li>
+          <li>作者姓名格式（姓倒置、首字母句点）、&amp; / and 的规范用法</li>
+          <li>按所选规则核对年份、页码记号、DOI / URL 等格式细节</li>
+          <li>参考文献是否按字母顺序排列、是否存在重复条目</li>
+          <li>标题大小写（sentence case）与斜体等排版规范</li>
+        </ul>
+      </div>
+
+      <div class="about-section">
+        <h4>隐私与安全</h4>
+        <p>全文、格式检查与分布分析在本地完成，文档不会上传。主动开始真伪检查或报告中的联网核验时，会向 Crossref / OpenAlex 发送参考文献检索信息。Electron 桌面版的当前文档只保留在内存中，自定义规则保存在本机。</p>
+      </div>
+
+      <div class="about-section">
+        <h4>获取更新</h4>
+        <p>本工具的新版本与更新说明会发布在 GitHub 仓库，前往查看或关注以获取最新功能与修复：</p>
+        <p><a href="https://github.com/charlieliucc/citerev" target="_blank" rel="noopener">GitHub: github.com/charlieliucc/citerev</a></p>
+      </div>
+
+      <div class="about-section">
+        <h4>联系方式</h4>
+        <p>欢迎反馈问题或建议：</p>
+        <p>GitHub: <a href="https://github.com/charlieliucc" target="_blank" rel="noopener">charlieliucc</a></p>
+        <p>Email: <a href="mailto:charlieliucc@outlook.com">charlieliucc@outlook.com</a></p>
+      </div>
+
+      <div class="about-section">
+        <h4>创作声明</h4>
+        <p>本工具使用 <strong>AI 辅助编写</strong>。本项目<strong>开源且免费使用</strong>，采用 <strong>MIT 许可证</strong>。禁止以任何方式转卖本工具或其衍生作品。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./about.js"></script>
+
+
+
+  <!-- 核验参考文献跳转：隐私确认弹窗（逻辑见 verifier-bridge.js） -->
+  <div class="verify-overlay" id="verifyOverlay">
+    <div class="verify-modal" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
+      <div class="verify-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b0760f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+        <span id="verifyTitle">即将联网核验参考文献</span>
+      </div>
+      <div class="verify-body">
+        <p>此步骤会<strong>联网向 Crossref / OpenAlex 公开学术 API 发送文献的标题、作者、年份等信息</strong>用于核真（DOI、来源记录是否真实存在）。</p>
+        <div class="warn-box">你粘贴的参考文献内容仅用于本次核真检索，不会被保存到本工具的任何服务器。但上述标题 / 作者信息会离开浏览器、发往公共 API，若你的参考文献包含未公开或保密内容，请谨慎继续。</div>
+        <p>确认后页面将自动跳转并<strong>立即开始核验</strong>。</p>
+      </div>
+      <div class="verify-foot">
+        <button class="td-btn" id="verifyCancel">取消</button>
+        <button class="td-btn dark" id="verifyConfirm">继续并核验</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./verifier-bridge.js"></script>
+  <script src="./mobile.js?v=20261025-apple-refinement1"></script>
+
+</body>
+<script src="workspace-bridge.js?v=20261025-rich-paste1"></script></html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <script src="desktop-bridge.js"></script>
+  <script src="i18n-en-US.js?v=20261026-figure-table1"></script>
+  <script src="i18n.js?v=20261025-consistency-name1"></script>
+  <link rel="stylesheet" href="i18n.css?v=20261023-nav-scroll1">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.crossref.org https://api.openalex.org; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; frame-src 'none'; object-src 'none'; media-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>文献分布分析 · CiteRev</title>
+  <link rel="stylesheet" href="report.css?v=20261020-review-ui1" />
+  <link rel="stylesheet" href="nav.css?v=20261023-nav-scroll1" />
+  <style>
+    .dist-wrap{width:min(1180px,92vw);margin:auto;padding:24px 0 80px}
+    .dist-input{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 30px rgba(30,58,138,.045)}
+    .dist-input h2{margin:0 0 6px;font-size:20px}
+    .dist-input p{margin:0 0 14px;color:var(--muted);font-size:13px}
+    .dist-input textarea{width:100%;min-height:200px;resize:vertical;border:1px solid #cbd5e1;border-radius:10px;padding:16px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1f2937;background:#fcfdff}
+    .dist-input textarea:focus{outline:2px solid #bfdbfe;border-color:var(--accent)}
+    .dist-actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+    .dist-actions .primary{margin-left:auto}
+    .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:22px 0}
+    .card{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .card span{color:var(--muted);font-size:13px}
+    .card b{display:block;font-size:28px;margin:7px 0 2px}
+    .card em{font-style:normal;color:var(--muted);font-size:12px}
+    .chart-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 8px 30px rgba(30,58,138,.045)}
+    .chart-section h3{margin:0 0 4px;font-size:18px}
+    .chart-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+    .chart-heading h3{margin:0}
+    .chart-view-switch{display:inline-flex;padding:3px;background:#eff6ff;border-radius:9px;flex:0 0 auto}
+    .chart-view-switch button{border:0;border-radius:7px;padding:6px 11px;background:transparent;color:var(--muted);cursor:pointer;font-size:12px}
+    .chart-view-switch button.active{background:#fff;color:#1d4ed8;box-shadow:0 1px 4px rgba(37,99,235,.13);font-weight:700}
+    .chart-section .hint{margin:0 0 18px;color:var(--muted);font-size:13px}
+    .hbars{display:flex;flex-direction:column;gap:10px}
+    .hbar{display:grid;grid-template-columns:190px 1fr 40px;gap:12px;align-items:center;font-size:13px}
+    .hbar .lab{color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .journal-hint{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+    .journal-data-source{margin-left:auto;white-space:nowrap}
+    .journal-summary{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:12px 16px;margin-bottom:18px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;font-size:13px;color:#334155}
+    .journal-summary b{font-size:24px;color:#1d4ed8}
+    .journal-summary em{font-size:12px;font-style:normal;color:var(--muted)}
+    #journalChart .hbar{grid-template-columns:minmax(0,42%) minmax(0,1fr) 40px}
+    #journalChart .lab{display:flex;align-items:center;gap:5px}
+    .journal-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+    .journal-index-tag{display:inline-block;flex:0 0 auto;padding:2px 5px;border-radius:4px;font-size:10px;font-weight:700;line-height:1.3;vertical-align:middle;white-space:nowrap}
+    .journal-index-sci{background:#dbeafe;color:#1e40af}
+    .journal-index-ssci{background:#ede9fe;color:#5b21b6}
+    #journalChart .pie-legend{grid-template-columns:1fr}
+    #journalChart .pie-legend-label{min-width:0;overflow-wrap:anywhere}
+    #journalChart .pie-legend-label .journal-index-tag{margin-right:5px}
+    .hbar .track{height:22px;background:#eff6ff;border-radius:7px;overflow:hidden}
+    .hbar .track span{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa);border-radius:7px;transition:width .4s}
+    .hbar .val{text-align:right;font-weight:700;color:#334155}
+    .vbars{display:flex;align-items:flex-end;gap:var(--year-gap,10px);width:100%;min-width:0;padding:24px 4px 0;border-bottom:2px solid var(--line)}
+    .vbar{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}
+    .vbar-plot{position:relative;width:100%;height:200px}
+    .vbar .col{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:var(--bar-height);width:min(100%,64px);background:linear-gradient(180deg,#60a5fa,#2563eb);border-radius:7px 7px 0 0;transition:height .4s}
+    .vbar .cval{position:absolute;bottom:calc(var(--bar-height) + 5px);left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;color:#334155;white-space:nowrap}
+    .vbar .cyear{display:flex;align-items:center;justify-content:center;height:26px;font-size:11px;color:var(--muted);white-space:nowrap}
+    .dense-years .cyear{height:44px;writing-mode:vertical-rl;transform:rotate(180deg)}
+    .dense-years .vbar:first-child .cyear{align-self:flex-start}
+    .dense-years .vbar:last-child .cyear{align-self:flex-end}
+    .dense-years .vbar:first-child .cval{left:0;transform:none}
+    .dense-years .vbar:last-child .cval{left:auto;right:0;transform:none}
+    .pie-chart-wrap{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:28px;align-items:center;min-height:240px}
+    .pie-chart{width:min(240px,55vw);aspect-ratio:1;border-radius:50%;margin:auto;box-shadow:inset 0 0 0 1px rgba(37,99,235,.08)}
+    .pie-legend{display:grid;grid-template-columns:repeat(2,minmax(110px,1fr));gap:8px 14px}
+    .pie-legend-item{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:7px;font-size:12px;color:#334155}
+    .pie-dot{width:10px;height:10px;border-radius:3px}
+    .empty-note{padding:18px;border-radius:9px;background:#f1f5f9;color:var(--muted)}
+    .chart-toggle{display:block;margin:16px auto 0;padding:8px 18px;border:1px solid #bfdbfe;border-radius:999px;background:#f8fafc;color:#1d4ed8;font-weight:650;cursor:pointer}
+    .chart-toggle:hover{background:#eff6ff;border-color:#93c5fd}
+    .chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .chart-grid .chart-section{margin:0}
+    .metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+    .metric-grid .card{padding:14px}
+    .metric-grid .card b{font-size:22px}
+    #yearRecency{grid-template-columns:repeat(5,minmax(0,1fr))}
+    #yearRecency .card{min-width:0}
+    #yearRecency .card b{overflow-wrap:anywhere}
+    #yearRecency .empty-note{grid-column:1/-1}
+    .network-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .network-grid .chart-section{margin:0}
+    @media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}.chart-grid{grid-template-columns:1fr}#yearRecency{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:760px){.cards{grid-template-columns:1fr 1fr}.hbar{grid-template-columns:120px 1fr 34px}.pie-chart-wrap{grid-template-columns:1fr}.pie-legend{grid-template-columns:1fr 1fr}.chart-heading{align-items:flex-start}.metric-grid,.network-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){#yearRecency{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){#journalChart .hbar{grid-template-columns:minmax(0,1fr) 34px;gap:5px 12px}#journalChart .lab{grid-column:1/-1;white-space:normal}#journalChart .journal-name{overflow-wrap:anywhere}}
+  </style>
+  <link rel="stylesheet" href="review-modes.css?v=20261025-apple-refinement1">
+  <link rel="stylesheet" href="notice.css?v=20261006-notice3">
+  <script src="notice.js?v=20261006-notice3"></script>
+  <link rel="stylesheet" href="file-safety.css?v=20261024-inset1">
+  <script src="file-safety.js?v=20261025-review-actions8"></script>
+  <link rel="stylesheet" href="file-drop.css?v=20261006-drop1">
+  <script src="file-drop.js?v=20261006-drop1"></script>
+  <link rel="stylesheet" href="ui-system.css?v=20261025-form-controls1">
+</head>
+<body class="cr-ui cr-ui--distribution">
+  <script src="nav.js?v=20261025-consistency-name1"></script>
+
+  <div class="dist-wrap">
+    <div class="dist-input">
+      <div class="feature-workspace-heading"><div class="feature-workspace-copy"><h2>文献分布分析</h2>
+      <p>粘贴论文全文（含参考文献）或参考文献列表，即可用图表查看文献分布：正文引用频次、参考文献年份分布、来源期刊分布。</p>
+      </div><div class="feature-workspace-actions"><button class="primary" id="btnRun" type="button">分析分布</button></div></div>
+      <textarea id="docInput" placeholder="粘贴论文全文，或 References 列表……"></textarea>
+      <div class="dist-actions">
+        <button class="secondary" id="btnSample" type="button">载入样例</button>
+        <button class="secondary" id="btnImport" type="button">导入 Word / PDF</button>
+        <input id="fileInput" type="file" accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+      </div>
+      <div id="distMessage" class="cr-notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    </div>
+
+    <div id="results" style="display:none">
+      <div class="cards" id="cards"></div>
+
+      <section class="chart-section">
+        <h3>正文引用频次</h3>
+        <p class="hint">统计每篇文献在正文中被引用的次数；同一文献的不同引用写法合并计数。双作者显示两人的姓氏，三位及以上作者显示“第一作者 et al.”。</p>
+        <div class="hbars" id="citeChart"></div>
+      </section>
+
+      <section class="chart-section">
+        <h3>参考文献年份分布</h3>
+        <p class="hint">参考文献按出版年份的分布，可判断文献的新颖度与年代跨度。</p>
+        <div class="vbars" id="yearChart"></div>
+        <div class="metric-grid" id="yearRecency"></div>
+      </section>
+
+      <section class="chart-section">
+        <h3>来源期刊分布</h3>
+        <p class="hint journal-hint"><span>基于斜体与卷期页码识别期刊，按数量排序。</span><span class="journal-data-source">来自2025 SCI/SSCI数据</span></p>
+        <div class="journal-summary" id="journalSummary" aria-live="polite"></div>
+        <div class="hbars" id="journalChart"></div>
+      </section>
+
+      <div class="chart-grid">
+        <section class="chart-section">
+          <h3>文献类型分布</h3>
+          <p class="hint">根据 DOI、卷期页码、出版社与网址等线索推断期刊、图书、会议或网页。</p>
+          <div class="hbars" id="typeChart"></div>
+        </section>
+        <section class="chart-section">
+          <h3>正文引用覆盖</h3>
+          <p class="hint">参考文献是否在正文中被识别引用，帮助发现未使用的条目。</p>
+          <div class="hbars" id="coverageChart"></div>
+        </section>
+      </div>
+
+      <section class="chart-section">
+        <h3>关键词分布</h3>
+        <p class="hint">从参考文献标题与条目文本提取高频关键词；这是文本分析结果，不等同于 WoS 主题分类。</p>
+        <div class="hbars" id="keywordChart"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="vendor/docxjs/jszip.min.js"></script>
+  <script src="vendor/docxjs/docx-preview.min.js"></script>
+  <script src="docx-import.js?v=20261019-review-session1"></script>
+<script src="citation-tokens.js?v=20261219-citations1"></script>
+  <script src="reference-splitter.js?v=20261219-citations1"></script>
+  <script src="pdf-import.js?v=20261219-citations1"></script>
+  <script src="vendor/dompurify/purify.min.js?v=3.4.17"></script>
+<script src="rich-text.js?v=20261025-rich-paste1"></script>
+<script src="citation-core.js?v=20261026-journal-date1"></script>
+  <script src="consistency-engine.js?v=20261219-citations1"></script>
+<script src="review-session.js?v=20261025-rich-paste1"></script>
+<script src="citation-analysis.js?v=20261219-citations1"></script>
+<script src="vendor/tinyld/tinyld.js?v=1.3.4"></script>
+<script src="review-modes.js?v=20261026-figure-table1"></script>
+<script src="rule-profile.js"></script>
+<script src="rule-storage.js?v=20261011-settings1"></script>
+<script src="rule-runtime.js?v=20261026-figure-table1"></script>
+  <script src="report-engine.js?v=20261026-language-search1-apa-manual2"></script>
+  <script src="journal-catalog-2025.js?v=20261013-sci-ssci1"></script>
+  <script src="journal-index.js?v=20261013-sci-ssci3"></script>
+  <script src="distribution.js?v=20261019-review-session1"></script>
+  <script src="workspace-bridge.js?v=20261025-rich-paste1"></script>
+  <footer class="site-footer">
+    <div class="sf-copy">
+      <span>© 2026 Charlieliucc</span>
+      <span class="sf-ver cr-version">版本 2.0 (20261025) · Web版</span>
+      <span>引用审查基于规则设计，可能无法识别全部错误，请注意核对。</span>
+    </div>
+    <a class="sf-site" href="https://charlieliucc.github.io/citerev/" target="_blank" rel="noopener">访问官网 ↗</a>
+  </footer>
+</body>
+</html>

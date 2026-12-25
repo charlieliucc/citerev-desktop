@@ -1,0 +1,45 @@
+{
+  "name": "citation-reviewer-electron",
+  "productName": "Citerev",
+  "version": "2.0.0",
+  "description": "CiteRev shared Web engine for Windows and macOS",
+  "main": "src/index.js",
+  "scripts": {
+    "sync:web": "node scripts/sync-web.cjs",
+    "verify:web": "node scripts/sync-web.cjs --verify",
+    "prestart": "node scripts/sync-web.cjs --development",
+    "start": "electron-forge start",
+    "prepackage": "npm run verify:web",
+    "package": "electron-forge package",
+    "premake": "npm run verify:web",
+    "make": "electron-forge make",
+    "make:win": "npm run make -- --platform=win32 --arch=x64",
+    "make:mac:arm64": "npm run make -- --platform=darwin --arch=arm64",
+    "make:mac:x64": "npm run make -- --platform=darwin --arch=x64",
+    "test": "node --test tests/*.test.cjs",
+    "test:desktop": "node scripts/desktop-smoke.cjs",
+    "publish": "electron-forge publish",
+    "icons": "node scripts/generate-icons.cjs"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "7.11.2",
+    "@electron-forge/maker-dmg": "7.11.2",
+    "@electron-forge/maker-squirrel": "7.11.2",
+    "@electron-forge/maker-zip": "7.11.2",
+    "@electron-forge/plugin-fuses": "7.11.2",
+    "@electron/fuses": "^1.8.0",
+    "@electron/get": "3.1.0",
+    "electron": "44.5.1"
+  },
+  "allowScripts": {
+    "electron@44.5.1": true,
+    "electron-winstaller@5.4.4": true,
+    "fs-xattr@0.3.1": true,
+    "macos-alias@0.2.12": true
+  },
+  "author": "CiteRev",
+  "license": "MIT",
+  "dependencies": {
+    "electron-squirrel-startup": "1.0.1"
+  }
+}

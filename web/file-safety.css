@@ -1,0 +1,16 @@
+.cr-file-safety{position:sticky;top:var(--cr-navigation-height,64px);z-index:19;display:flex;flex:0 0 auto;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:0;padding:9px 16px;border:0;border-bottom:1px solid #dbeafe;background:#eff6ff;color:#1e40af;font:400 13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;text-align:left}
+.cr-file-safety[hidden]{display:none!important}
+.cr-file-safety-content{display:flex;align-items:center;gap:8px;min-width:0}
+html[data-workspace-embedded="true"] .cr-file-safety{display:none!important}
+.cr-file-safety[data-network="true"]{border-bottom-color:#fde68a;background:#fffbeb;color:#92400e}
+.cr-file-safety-icon{width:17px;height:17px;flex:none}
+.cr-file-safety strong{flex:none;font-weight:600;white-space:nowrap}
+.cr-file-safety-copy{min-width:0;overflow-wrap:anywhere}
+html:not([data-workspace-embedded="true"]) .td-layout{height:calc(100vh - 116px - var(--cr-file-safety-height,0px))}
+@media(max-width:600px){.cr-file-safety{align-items:flex-start;justify-content:flex-start;padding:9px 12px;font-size:12px}.cr-file-safety-icon{margin-top:1px}}
+@media print{.cr-file-safety{display:none!important}}
+.desktop-print .cr-file-safety{display:none!important}
+
+/* The workspace owns one full-width reminder below its document controls. */
+.workspace-subnav + .cr-file-safety{position:static}
+body.settings-active > .cr-file-safety{display:none}

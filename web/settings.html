@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="desktop-bridge.js"></script>
+  <script src="i18n-en-US.js?v=20261026-figure-table1"></script>
+  <script src="i18n.js?v=20261025-consistency-name1"></script>
+  <link rel="stylesheet" href="i18n.css?v=20261023-nav-scroll1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>设置 - 引用审查 CiteRev</title>
+  <link rel="stylesheet" href="nav.css?v=20261023-nav-scroll1">
+  <link rel="stylesheet" href="review-modes.css?v=20261025-apple-refinement1">
+  <link rel="stylesheet" href="settings-page.css?v=20261025-apple-refinement1">
+  <link rel="stylesheet" href="notice.css?v=20261006-notice3">
+  <link rel="stylesheet" href="file-drop.css?v=20261006-drop1">
+  <script src="notice.js?v=20261006-notice3"></script>
+  <script src="workspace-source-store.js?v=20261006-source1"></script>
+  <script src="file-drop.js?v=20261007-settings1"></script>
+  <script src="rule-profile.js"></script>
+  <script src="rule-storage.js"></script>
+  <script src="vendor/tinyld/tinyld.js?v=1.3.4"></script>
+<script src="review-modes.js?v=20261026-figure-table1"></script>
+  <script src="rule-runtime.js?v=20261026-figure-table1"></script>
+  <link rel="stylesheet" href="ui-system.css?v=20261025-form-controls1">
+</head>
+<body class="cr-ui cr-ui--settings">
+  <main class="settings-page">
+    <div class="settings-title"><div><h1>设置</h1><p>管理检查规则与检查范围。</p></div><button id="settingsReturn" type="button">返回审阅</button></div>
+    <section class="settings-section" aria-labelledby="languageTitle">
+      <h2 id="languageTitle">Language / 语言</h2>
+      <label class="settings-select language-setting settings-row" for="interfaceLanguage"><span>界面语言</span>
+        <select id="interfaceLanguage" data-language-select>
+          <option value="zh-CN" translate="no">简体中文</option>
+          <option value="en-US" translate="no">English (US)</option>
+        </select>
+      </label>
+      <p>选择界面显示语言，不影响论文识别与检查规则。</p>
+    </section>
+    <section class="settings-section" aria-labelledby="rulesTitle">
+      <h2 id="rulesTitle">检查规则</h2>
+      <p id="ruleStorageDescription">规则保存在当前浏览器，文档检查在本地完成。</p>
+      <div class="settings-rule-row"><label class="settings-select settings-row" for="activeRule"><span>当前检查规则</span><select id="activeRule" disabled></select></label>
+      <div class="settings-actions"><button id="importRule" type="button" disabled>导入 JSON 规则</button><input id="ruleFile" type="file" accept=".json,application/json" hidden></div></div>
+      <p id="settingsStatus" role="status" aria-live="polite"></p>
+      <details class="settings-rule-details"><summary>规则详情与管理</summary><div id="ruleList" class="rule-list"></div></details>
+    </section>
+    <section class="settings-section" aria-labelledby="checksTitle">
+      <h2 id="checksTitle">检查范围</h2>
+      <p>引用一致性检查与引用格式检查可分别或同时开启；自定义检查可逐项选择。</p>
+      <div data-review-options></div>
+    </section>
+    <details class="settings-section settings-advanced" aria-labelledby="guideTitle">
+      <summary><span id="guideTitle">自定义规则</span><span class="settings-summary-hint">模板与使用指南</span></summary>
+      <div class="settings-advanced-content">
+      <p>APA 参数规则调整已有 APA 检查；独立规则以正则检查已识别文本。规则不能添加新的解析器，也不能仅靠文本正则检查斜体等版式。</p>
+      <div class="settings-actions"><button id="downloadApa" type="button">下载 APA 参数模板</button><button id="downloadIndependent" type="button">下载独立规则模板</button><a href="JSON_RULE_GUIDE.md" download>下载完整 Markdown 指南</a></div>
+      <details><summary>字段与判定条件</summary><p>必填字段：schemaVersion、id、name。独立规则还需要 ruleType、config、rules，且不能设置 baseStyle。检查项需要唯一 id、pattern 和 condition。</p><p>mustMatch：不匹配时提示。mustNotMatch：匹配时提示。flags 仅允许 i、m、s、u；提示使用 label、message。完整字段、限制和 AI 编写任务见 Markdown 指南。</p></details>
+      <details><summary>正反例与能力边界</summary><p>独立模板仅提示 doi: 前缀：包含 doi:10.1234/example 的参考文献会提示；https://doi.org/10.1234/example 和没有 DOI 的书籍不提示。这不检查 DOI 真伪，也不要求每条文献都有 DOI。</p><p>导入成功后仍需开启对应检查项，使用完整论文验证切分、引用识别和报告。复杂作者人数判断、按文献类型分支、斜体和完整 Chicago 样式目前不能由独立 JSON 完整定义。</p></details>
+      </div>
+    </details>
+  </main>
+  <dialog id="ruleConfirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="settings-actions"><button id="confirmCancel" type="button">取消</button><button id="confirmAccept" type="button">确认</button></div></dialog>
+  <script src="nav.js?v=20261025-consistency-name1"></script>
+  <script src="settings-page.js?v=20261025-apple-refinement1"></script>
+  <footer class="site-footer">
+    <div class="sf-copy">
+      <span>© 2026 Charlieliucc</span>
+      <span class="sf-ver cr-version">版本 2.0 (20261025) · Web版</span>
+      <span>引用审查基于规则设计，可能无法识别全部错误，请注意核对。</span>
+    </div>
+    <a class="sf-site" href="https://charlieliucc.github.io/citerev/" target="_blank" rel="noopener">访问官网 ↗</a>
+  </footer>
+</body>
+</html>

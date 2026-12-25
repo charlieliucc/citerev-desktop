@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <script src="desktop-bridge.js"></script>
+  <script src="i18n-en-US.js?v=20261101-flagged1"></script>
+  <script src="i18n.js?v=20261025-consistency-name1"></script>
+  <link rel="stylesheet" href="i18n.css?v=20261023-nav-scroll1">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.crossref.org https://api.openalex.org; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; frame-src 'none'; object-src 'none'; media-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>一键综合分析 · CiteRev</title>
+  <link rel="stylesheet" href="report.css?v=20261020-scoped-export1" />
+  <link rel="stylesheet" href="nav.css?v=20261023-nav-scroll1" />
+  <link rel="stylesheet" href="review-export.css?v=20261023-export-i18n" />
+  <link rel="stylesheet" href="review-modes.css?v=20261025-apple-refinement1">
+  <link rel="stylesheet" href="compact-options.css?v=20261025-review-actions8">
+  <link rel="stylesheet" href="notice.css?v=20261006-notice3">
+  <script src="notice.js?v=20261006-notice3"></script>
+  <link rel="stylesheet" href="file-safety.css?v=20261024-inset1">
+  <script src="file-safety.js?v=20261025-review-actions8"></script>
+  <link rel="stylesheet" href="file-drop.css?v=20261006-drop1">
+  <script src="file-drop.js?v=20261006-drop1"></script>
+  <link rel="stylesheet" href="ui-system.css?v=20261025-form-controls1">
+  <link rel="stylesheet" href="decision-basis.css?v=20261101-flagged1">
+</head>
+<body class="cr-ui cr-ui--report">
+
+  <script src="nav.js?v=20261025-consistency-name1"></script>
+
+  <div class="tool-subnav">
+    <div class="actions global-actions">
+      <span class="action-group" aria-label="文档操作">
+        <button id="importWord" class="secondary">导入 Word / PDF</button>
+        <button id="loadSample" class="secondary">载入示例</button>
+        <button id="clearInput" class="secondary">清空</button>
+      </span>
+
+      <input id="wordFile" type="file" accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+    </div>
+  </div>
+
+  <main>
+    <section class="input-card">
+      <div class="input-head feature-workspace-heading">
+        <div class="feature-workspace-copy"><span class="input-kicker">FULL CITATION AUDIT</span><h2>一键综合分析</h2><p>粘贴论文全文，按所选模式检查引文一致性与格式，并可核验公开来源、分析引用分布；请保留 References / Bibliography / 参考文献标题。</p></div>
+        <div class="feature-workspace-actions"><button id="runReport" class="primary" type="button">生成报告</button><span id="inputStats">等待输入</span></div>
+      </div>
+      <div data-review-options data-review-compact></div>
+      <p><label><input type="checkbox" id="includeVerification" checked> 联网核验公开来源（向 Crossref / OpenAlex 发送参考文献信息）</label></p>
+      <textarea id="documentInput" spellcheck="false" placeholder="粘贴论文全文，或导入 Word / PDF 文档……"></textarea>
+      <div id="inputMessage" class="cr-notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    </section>
+
+    <section id="pipeline" class="pipeline" hidden aria-live="polite">
+      <div class="pipe-step" data-step="full"><b>1</b><span>查全文</span><em>等待</em></div>
+      <div class="pipe-step" data-step="format"><b>2</b><span>查格式</span><em>等待</em></div>
+      <div class="pipe-step" data-step="verification"><b>3</b><span>查真伪</span><em>等待</em></div>
+      <div class="pipe-step" data-step="distribution"><b>4</b><span>查分布</span><em>等待</em></div>
+      <div class="progress"><i id="progressFill"></i></div>
+    </section>
+
+    <section id="report" class="report" hidden>
+      <div class="report-title">
+        <div><p class="eyebrow">COMBINED REPORT</p><h2>综合分析报告</h2></div>
+        <button id="printReport" class="secondary">打印 / 保存 PDF</button>
+      </div>
+      <p id="reportRule" class="report-rule"></p>
+      <div id="summaryCards" class="summary-cards"></div>
+
+      <article class="report-section" id="fullSection">
+        <header><span>01</span><div><h3>全文一致性</h3><p>文中引用与参考文献之间的缺失、不匹配及未引用项目</p></div></header>
+        <div class="section-body" id="fullResults"></div>
+      </article>
+      <article class="report-section" id="formatSection">
+        <header><span>02</span><div><h3>参考文献格式</h3><p id="formatDescription">按照当前规则检查结构、格式与排序</p></div></header>
+        <div class="section-body" id="formatResults"></div>
+      </article>
+      <article class="report-section" id="verifySection">
+        <header><span>03</span><div><h3>来源真伪核验</h3><p>Crossref / OpenAlex 来源记录及逐字段比对</p></div></header>
+        <div class="section-body verification-copy" id="verifyResults"></div>
+      </article>
+      <article class="report-section" id="distributionSection">
+        <header><span>04</span><div><h3>引用分布</h3><p>引用频次、参考文献年份区间与期刊出现次数</p></div></header>
+        <div class="section-body distribution-copy" id="distributionResults"></div>
+      </article>
+      <article class="report-section" id="historySection">
+        <header><span>05</span><div><h3>处理记录</h3><p>人工标记的已解决、已忽略问题与引用、条目调整</p></div></header>
+        <div class="section-body" id="historyResults"></div>
+      </article>
+      <p class="disclaimer">本报告由规则和公开索引辅助生成，不构成对论文质量、学术诚信或文献真实性的最终裁决，请人工复核。</p>
+    </section>
+  </main>
+
+  <script src="vendor/docxjs/jszip.min.js"></script>
+  <script src="vendor/docxjs/docx-preview.min.js"></script>
+  <script src="docx-import.js?v=20261019-review-session1"></script>
+<script src="citation-tokens.js?v=20261219-citations1"></script>
+  <script src="reference-splitter.js?v=20261219-citations1"></script>
+  <script src="pdf-import.js?v=20261219-citations1"></script>
+  <script src="vendor/dompurify/purify.min.js?v=3.4.17"></script>
+<script src="rich-text.js?v=20261025-rich-paste1"></script>
+<script src="citation-core.js?v=20261026-journal-date1"></script>
+  <script src="apa7-citation-rules.js?v=20261026-secondary-source1"></script>
+  <script src="consistency-engine.js?v=20261219-citations1"></script>
+<script src="review-session.js?v=20261025-rich-paste1"></script>
+<script src="citation-analysis.js?v=20261219-citations1"></script>
+<script src="vendor/tinyld/tinyld.js?v=1.3.4"></script>
+<script src="review-modes.js?v=20261026-figure-table1"></script>
+<script src="rule-profile.js"></script>
+<script src="rule-storage.js?v=20261011-settings1"></script>
+<script src="rule-runtime.js?v=20261026-figure-table1"></script>
+  <script src="report-engine.js?v=20261101-flagged1"></script>
+  <script src="review-export.js?v=20261026-language-search1"></script>
+  <script src="review-export-docx.js?v=20261025-multilingual-format1"></script>
+  <script src="decision-basis.js?v=20261101-flagged1"></script>
+  <script src="report.js?v=20261101-flagged1"></script>
+  <footer class="site-footer">
+    <div class="sf-copy">
+      <span>© 2026 Charlieliucc</span>
+      <span class="sf-ver cr-version">版本 2.0 (20261025) · Web版</span>
+      <span>引用审查基于规则设计，可能无法识别全部错误，请注意核对。</span>
+    </div>
+    <a class="sf-site" href="https://charlieliucc.github.io/citerev/" target="_blank" rel="noopener">访问官网 ↗</a>
+  </footer>
+</body>
+<script src="workspace-bridge.js?v=20261025-rich-paste1"></script></html>

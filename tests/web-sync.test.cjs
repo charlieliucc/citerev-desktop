@@ -1,0 +1,31 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { publishSnapshot } = require('../scripts/sync-web.cjs');
+
+test('repeated Web sync keeps live resource directories and unchanged PDF modules in place', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'citerev-web-sync-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const source = path.join(root, 'source'), target = path.join(root, 'web');
+  fs.mkdirSync(path.join(source, 'vendor/pdfjs'), { recursive: true });
+  fs.writeFileSync(path.join(source, 'index.html'), 'before');
+  fs.writeFileSync(path.join(source, 'vendor/pdfjs/pdf.mjs'), 'export const version = 1;');
+  publishSnapshot(source, target);
+  const paths = ['', 'vendor', 'vendor/pdfjs', 'vendor/pdfjs/pdf.mjs'];
+  const inodes = paths.map(name => fs.statSync(path.join(target, name)).ino);
+  fs.writeFileSync(path.join(target, 'obsolete.js'), 'old');
+  fs.writeFileSync(path.join(target, 'vendor/pdfjs/obsolete.mjs'), 'old');
+  fs.writeFileSync(path.join(source, 'index.html'), 'after');
+  fs.writeFileSync(path.join(source, 'vendor/pdfjs/pdf.worker.mjs'), 'worker');
+  publishSnapshot(source, target);
+  publishSnapshot(source, target);
+  assert.deepEqual(paths.map(name => fs.statSync(path.join(target, name)).ino), inodes);
+  assert.equal(fs.readFileSync(path.join(target, 'index.html'), 'utf8'), 'after');
+  assert.equal(fs.readFileSync(path.join(target, 'vendor/pdfjs/pdf.worker.mjs'), 'utf8'), 'worker');
+  assert.equal(fs.existsSync(path.join(target, 'obsolete.js')), false);
+  assert.equal(fs.existsSync(path.join(target, 'vendor/pdfjs/obsolete.mjs')), false);
+  assert.deepEqual(fs.readdirSync(path.join(target, 'vendor/pdfjs')).sort(), ['pdf.mjs', 'pdf.worker.mjs']);
+});

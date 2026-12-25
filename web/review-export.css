@@ -1,0 +1,25 @@
+#reviewExportDocument{display:none}
+.review-export-picker{border:1px solid #dce3eb;border-radius:12px;padding:24px;color:#243041;background:#fff;box-shadow:0 16px 60px #18263826;max-width:min(420px,calc(100vw - 32px));font:14px/1.6 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+.review-export-picker::backdrop{background:#1b27354d}.review-export-picker h2{font-size:18px;margin:0 0 8px}.review-export-picker p{margin:0 0 20px;color:#657184}.review-export-picker-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.review-export-picker button{margin:0}
+@media print{
+  @page review-issues{
+    size:A4;margin:22mm 16mm 16mm;
+    @top-left{content:"CiteRev · 引用审查App";background:url("logo.png") no-repeat left center / 6mm 6mm;padding-left:8mm;vertical-align:middle;font:9pt Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#657184}
+    @bottom-center{content:"第 " counter(page) " 页 / 共 " counter(pages) " 页";font:8pt Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#657184}
+  }
+  @page review-issues-en{
+    size:A4;margin:22mm 16mm 16mm;
+    @top-left{content:"CiteRev";background:url("logo.png") no-repeat left center / 6mm 6mm;padding-left:8mm;vertical-align:middle;font:9pt Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#657184}
+    @bottom-center{content:"Page " counter(page) " of " counter(pages);font:8pt Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#657184}
+  }
+  body.review-export-active{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:0!important;background:#fff!important}
+  body.review-export-active>*:not(#reviewExportDocument){display:none!important}
+  body.review-export-active #reviewExportDocument{page:review-issues;display:block!important;color:#243041;font:10pt/1.65 Arial,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body.review-export-active #reviewExportDocument:lang(en){page:review-issues-en}
+  .review-export-heading{border-bottom:1px solid #cbd5e1;padding-bottom:14px}.review-export-heading h1{font-size:22pt;line-height:1.3;margin:5px 0 12px}.review-export-heading strong{font-size:12pt}.review-export-heading p,.review-export-meta{font-size:9pt;color:#657184;margin:6px 0}
+  .review-export-summary{padding:12px 0;border-bottom:1px solid #dce3eb;font-size:10pt}
+  #reviewExportDocument section{margin-top:22px}#reviewExportDocument h2{font-size:13pt;padding-bottom:7px;border-bottom:1px solid #cbd5e1;margin:0 0 14px;break-after:avoid}#reviewExportDocument h2 small{font-size:9pt;font-weight:400;color:#657184;margin-left:12px}
+  .review-export-item{break-inside:avoid;border-bottom:1px solid #e6eaf0;padding:2px 0 16px;margin:0 0 16px}.review-export-item header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;break-after:avoid}.review-export-item header>span{color:#657184;font-size:9pt}.review-export-item h3{font-size:11pt;margin:0}.review-export-item header small{margin-left:auto;color:#657184;font-size:9pt}
+  .review-export-item dl{display:grid;grid-template-columns:58px minmax(0,1fr);gap:9px;margin:12px 0 0}.review-export-item dt{font-size:9pt;color:#657184}.review-export-item dd{margin:0;white-space:pre-wrap;min-width:0}.review-export-quote{border-left:2px solid #c5cfdc;background:#f5f7f9;padding:8px 10px}.review-export-note{border-left:2px solid #89aa9d;background:#f1f7f4;padding:8px 10px}
+  #reviewExportDocument footer{font-size:8pt;color:#657184;padding-top:12px;border-top:1px solid #dce3eb;margin-top:24px}
+}

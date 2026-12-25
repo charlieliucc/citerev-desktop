@@ -1,0 +1,58 @@
+.review-options{border:1px solid var(--td-border, var(--ws-line, #dbe3ef));border-radius:12px;background:#f8fbff;padding:12px 14px;margin:0 0 16px;color:var(--td-text, var(--ws-ink, #1f2937));font-size:13px}
+.review-mode-buttons{display:flex;gap:7px;flex-wrap:wrap}
+.review-rule-info{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.review-rule-info strong{overflow-wrap:anywhere}.review-rule-info a{color:#2563eb;white-space:nowrap}.review-mode-buttons button{overflow-wrap:anywhere;max-width:100%}
+.review-mode-buttons button{border:1px solid var(--td-border, var(--ws-line, #dbe3ef));border-radius:7px;background:#fff;padding:8px 13px;font:inherit;color:inherit;cursor:pointer;min-height:36px}
+.review-mode-buttons button.active{background:var(--td-blue, #2563eb);color:#fff;border-color:var(--td-blue, #2563eb)}
+.review-mode-buttons button:focus-visible,.review-options input:focus-visible{outline:2px solid var(--td-blue, #2563eb);outline-offset:3px}
+.review-options p{margin:8px 0 0;line-height:1.6;color:var(--td-muted, var(--ws-muted, #667085));font-size:12px}
+.review-options fieldset{border:0;padding:8px 0 0;margin:4px 0;display:flex;flex-wrap:wrap;gap:9px 18px}
+.review-options legend{font-weight:600;padding:4px 0}.review-options label{display:flex;align-items:center;gap:5px;min-height:28px}.review-options input{accent-color:var(--td-blue, #2563eb)}
+.review-options [hidden]{display:none!important}.review-system{border-top:1px solid var(--td-border, var(--ws-line, #dbe3ef));padding-top:7px}
+@media(max-width:540px){.review-mode-buttons button{flex:1;padding:8px 7px}.review-options fieldset{display:grid;grid-template-columns:1fr}}
+@media print{.review-mode-buttons,[data-review-custom],[data-review-description]{display:none}.review-options{padding:0;border:0}}
+
+.doc-refs.has-reference-labels{list-style:none;padding-left:0}
+
+/* Language-specific formatting belongs to the custom check, with progressive disclosure. */
+.review-options .review-language{margin-top:.875rem;padding-top:.875rem;border-top:1px solid var(--td-border,var(--ws-line,#dbe3ef));min-width:0}
+.review-options .review-language-row{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(0,1.4fr);align-items:center;gap:.5rem 1rem;max-width:35rem}
+.review-options .review-language-row+.review-language-row{margin-top:.625rem}
+.review-options .review-language label{font-weight:500;line-height:1.5}
+.review-options .review-language select{width:100%;min-width:0;min-height:2.25rem;padding:.375rem .625rem;border:1px solid var(--td-border,var(--ws-line,#dbe3ef));border-radius:.5rem;background:var(--td-surface,#fff);color:inherit;font:inherit;text-overflow:ellipsis;cursor:pointer;color-scheme:light}
+.review-options .review-language select:focus-visible{outline:2px solid var(--td-blue,#2563eb);outline-offset:2px}
+.review-options .review-language select[aria-invalid=true]{border-color:#b7791f}
+.review-options .review-language p{max-width:44rem;margin-top:.625rem;font-size:.75rem;line-height:1.65}
+.review-format-summary{margin:.625rem 0;color:var(--td-muted,#667085);font-size:.75rem;line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:540px){.review-options .review-language-row{grid-template-columns:1fr;gap:.25rem}.review-options .review-language select{min-height:2.5rem}}
+@media(prefers-contrast:more){.review-options .review-language select{border-color:currentColor}}
+
+.review-options .review-language h3{font-size:.8125rem;line-height:1.5;font-weight:600;margin:0}
+.review-options .review-language .review-language-intro{margin:.25rem 0 .75rem}
+
+/* One task, two independent check groups, with details disclosed in place. */
+.review-options{background:transparent;border:0;border-radius:0;padding:0;margin:0 0 1rem;font-size:.8125rem}
+.review-check-groups{display:flex;align-items:center;flex-wrap:wrap;gap:.375rem 1.25rem}
+.review-options .review-check-group{display:inline-flex;align-items:center;gap:.5rem;min-height:2.25rem;font-weight:500;cursor:pointer;user-select:none}
+.review-options input[type=checkbox]{width:1rem;height:1rem;flex:none;margin:0;cursor:pointer}
+.review-custom-disclosure{margin-top:.5rem;min-width:0}
+.review-custom-toggle{min-height:2rem;display:inline-flex;align-items:center;gap:.375rem;padding:0;border:0;background:transparent;color:var(--td-muted,#667085);cursor:pointer;font:inherit;font-size:.75rem;font-weight:500;border-radius:.25rem}
+.review-custom-toggle:before{content:'›';font-size:1rem;line-height:1;transition:transform 160ms ease-out}
+.review-custom-toggle[aria-expanded=true]:before{transform:rotate(90deg)}
+.review-custom-toggle:hover{color:var(--td-text,#1f2937)}
+.review-custom-toggle:focus-visible,.cm-scope-filter button:focus-visible{outline:2px solid var(--td-blue,#2563eb);outline-offset:3px}
+.review-options [data-review-custom]{padding:.5rem 0 .75rem;border-top:1px solid var(--td-border,#dbe3ef);margin-top:.25rem}
+.review-options .review-rule-info{justify-content:flex-start;gap:.75rem;margin-top:.125rem;font-size:.75rem}
+.review-options .review-rule-info strong{font-weight:500}
+.review-options .review-rule-info a{color:var(--td-muted,#667085);text-underline-offset:3px}
+.review-options .review-rule-info a:hover{color:var(--td-blue,#2563eb)}
+.review-options .review-system{border:0;padding:0;margin-top:.375rem}
+.review-active .review-detail-header>[data-review-options]{flex:1 1 100%;margin:0}
+.review-active .review-detail-header .doc-sub{display:none}
+.cm-scope-filter{display:flex;flex-wrap:wrap;gap:.25rem;padding:.25rem 0 .75rem}
+.cm-scope-filter button{min-height:2rem;padding:.3125rem .625rem;font:inherit;font-size:.75rem;color:var(--td-muted,#667085);border:0;border-radius:.4375rem;background:transparent;cursor:pointer}
+.cm-scope-filter button[aria-pressed=true]{background:#edf0f3;color:var(--td-text,#1f2937);font-weight:600}
+.cm-scope-filter button:active{background:#e3e7eb}
+@media(pointer:coarse){.review-options .review-check-group,.review-custom-toggle,.cm-scope-filter button{min-height:2.75rem}}
+@media(prefers-reduced-motion:reduce){.review-custom-toggle:before{transition:none}}
+@media(prefers-contrast:more){.review-options [data-review-custom]{border-color:currentColor}.cm-scope-filter button[aria-pressed=true]{outline:1px solid currentColor}}
+@media print{.review-check-groups,.review-custom-disclosure,.cm-scope-filter{display:none}}

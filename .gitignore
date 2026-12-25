@@ -1,0 +1,28 @@
+# OS files
+.DS_Store
+
+# Node / Electron
+node_modules/
+dist/
+*.log
+
+# Electron generated output
+out/
+.web-staging/
+
+# Local dependencies and build artifacts
+*.app/
+*.dmg
+*.exe
+*.msi
+*.pkg
+*.zip
+
+# Local validation and duplicate snapshots
+/web [0-9]*/
+/tests/*
+!/tests/web-sync.test.cjs
+/scripts/check-*.cjs
+.env*
+*.pdf
+*.docx

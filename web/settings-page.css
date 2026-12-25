@@ -1,0 +1,46 @@
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2937;background:#f5f7fb}
+*{box-sizing:border-box}body{margin:0}button,select{font:inherit}button,a,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}
+.settings-page{max-width:960px;margin:auto;padding:28px 24px 60px}.settings-title{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:0 0 12px}p{font-size:14px;color:#667085;line-height:1.7;margin:8px 0;overflow-wrap:anywhere}
+.settings-section{padding:24px;border:1px solid #dbe3ef;border-radius:14px;background:#fff;margin-bottom:20px}.settings-select{display:grid;gap:8px;font-weight:600;margin:20px 0 12px}.settings-select select{width:100%;max-width:100%;padding:10px;background:#f8fbff;border:1px solid #cbd5e1;border-radius:8px;color:inherit}
+.settings-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.settings-page button,dialog button{padding:9px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#1f2937;min-height:40px}.settings-page a{color:#2563eb;font-size:14px}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+#settingsStatus{min-height:24px;color:#166534}#settingsStatus[data-error=true]{color:#b42318}.rule-list{display:grid;gap:12px}.rule-card{padding:16px;border:1px solid #dbe3ef;border-radius:10px}.rule-card.active{border-color:#2563eb;background:#f8fbff}.rule-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.rule-card h3{font-size:15px;margin:0;overflow-wrap:anywhere}.rule-card small{font-size:12px;color:#667085;overflow-wrap:anywhere}.rule-card .settings-actions{margin-top:12px}.rule-badge{font-size:12px;color:#2563eb}
+details{border-top:1px solid #e5e7eb;margin-top:16px;padding-top:16px}summary{cursor:pointer;font-size:14px;font-weight:600}.settings-page .review-rule-info{display:none}.settings-page .review-options{margin-bottom:0}dialog{width:min(440px,calc(100% - 32px));border:1px solid #dbe3ef;border-radius:14px;padding:24px}dialog::backdrop{background:#11182766}dialog .settings-actions{justify-content:flex-end;margin-top:20px}
+[hidden]{display:none!important}@media(max-width:600px){.settings-page{padding:20px 14px}.settings-section{padding:18px}.settings-title{align-items:flex-start}.settings-page .review-mode-buttons button{flex-basis:100%}}
+
+/* Grouped settings rows keep the everyday choices above advanced rule authoring. */
+.cr-ui .settings-page .settings-section{padding:1.125rem 1.375rem;margin-bottom:1rem;box-shadow:none}
+.cr-ui .settings-page .settings-section h2{margin-bottom:.5rem;font-size:.9375rem}
+.cr-ui .settings-page .settings-row{display:grid;grid-template-columns:minmax(9rem,.7fr) minmax(12rem,1.3fr);align-items:center;gap:.5rem 1rem;margin:.75rem 0 .375rem;font-size:.8125rem;font-weight:500}
+.cr-ui .settings-page .settings-row select{width:100%;max-width:none;margin:0}
+.settings-rule-row{display:flex;align-items:center;gap:.75rem}
+.settings-rule-row>.settings-select{flex:1;min-width:0}
+.settings-rule-row>.settings-actions{flex:none;padding-top:.375rem}
+.cr-ui .settings-page .settings-section>p{font-size:.8125rem;line-height:1.6;margin:.375rem 0}
+.cr-ui .settings-page #settingsStatus:empty{display:none}
+.cr-ui .settings-page .settings-rule-details{margin-top:.875rem;padding-top:.75rem}
+.settings-rule-details>summary{font-size:.8125rem;font-weight:500;color:var(--ui-muted)}
+.settings-rule-details .rule-list{margin-top:.625rem;gap:.375rem}
+.cr-ui .settings-page .rule-card,.cr-ui .settings-page .rule-card.active{margin:0;padding:0;border:0;border-bottom:1px solid var(--ui-line);border-radius:0;background:transparent}
+.cr-ui .settings-page .rule-card:last-child{border-bottom:0}
+.cr-ui .settings-page .rule-card-head{display:flex;align-items:center;gap:.625rem;min-height:2.5rem;padding:.5rem 0;list-style:none}
+.rule-card-head::-webkit-details-marker{display:none}
+.rule-card-head::before{content:'›';flex:none;color:var(--ui-muted)}
+.rule-card[open]>.rule-card-head::before{transform:rotate(90deg)}
+.cr-ui .settings-page .rule-card h3{flex:1;margin:0;font-size:.8125rem;font-weight:500}
+.rule-badge{font-size:.75rem;color:var(--ui-muted)}
+.rule-card.active .rule-badge::before{content:'✓';margin-right:.375rem;color:#397852}
+.rule-card-detail{padding:0 0 .875rem 1rem}
+.cr-ui .settings-page .rule-card-detail p{margin:.375rem 0;font-size:.8125rem}
+.cr-ui .settings-page .settings-advanced{border-top:1px solid var(--ui-line)}
+.settings-advanced>summary{display:flex;align-items:center;flex-wrap:wrap;gap:.375rem .75rem;list-style:none;font-size:.9375rem;font-weight:600}
+.settings-advanced>summary::-webkit-details-marker{display:none}
+.settings-advanced>summary::after{content:'›';margin-left:auto;color:var(--ui-muted)}
+.settings-advanced[open]>summary::after{transform:rotate(90deg)}
+.settings-summary-hint{font-size:.75rem;font-weight:400;color:var(--ui-muted)}
+.settings-advanced-content{padding-top:.75rem}
+@media(max-width:760px){.cr-ui .settings-page .settings-section{padding:1rem}.settings-rule-row{display:block}.settings-rule-row>.settings-actions{padding:0;margin-top:.625rem}}
+@media(max-width:540px){.cr-ui .settings-page .settings-row{grid-template-columns:1fr;gap:.375rem}.cr-ui .settings-page .settings-row select{width:100%}.settings-summary-hint{flex-basis:100%;order:1}}
+@media(pointer:coarse){.settings-rule-details>summary,.settings-advanced>summary{min-height:2.75rem;align-content:center}.cr-ui .settings-page .rule-card-head{min-height:2.75rem}}
+.cr-ui .settings-page .settings-row{grid-template-columns:10rem minmax(0,1fr);width:100%;max-width:none}
+.cr-ui .settings-page .language-setting.settings-row select{max-width:22rem}
+@media(max-width:540px){.cr-ui .settings-page .settings-row{grid-template-columns:1fr}.cr-ui .settings-page .language-setting.settings-row select{max-width:none}}

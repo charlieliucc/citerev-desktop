@@ -1,0 +1,14 @@
+'use strict';
+const { spawn } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'citerev-desktop-test-'));
+fs.mkdirSync(path.join(directory,'user-data'));
+const { verify }=require('./sync-web.cjs');verify();
+const env = { ...process.env, CITEREV_SMOKE_TEST: '1', CITEREV_TEST_USER_DATA: path.join(directory,'user-data'), CITEREV_TEST_OUTPUT: directory };
+delete env.ELECTRON_RUN_AS_NODE;
+const child = spawn(require('electron'), [path.join(__dirname,'..')], { env, stdio:'inherit' });
+const timeout=setTimeout(()=>{console.error('Desktop smoke test timed out.');child.kill('SIGTERM');},120000);
+child.on('exit',(code,signal)=>{clearTimeout(timeout);console.log('Desktop test output: '+directory);process.exitCode=code===0&&!signal?0:1;});
+child.on('error',error=>{clearTimeout(timeout);console.error(error);process.exitCode=1;});
