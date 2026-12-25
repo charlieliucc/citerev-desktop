@@ -7,9 +7,6 @@ on:
   pull_request:
 permissions:
   contents: read
-env:
-  # Rebuild the original tag without moving it when only CI needs a repair.
-  REBUILD_TAG: ${{ github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Cross-build v2.0.0 from the verified tag on Intel macOS' && 'v2.0.0' || '' }}
 jobs:
   desktop:
     strategy:
@@ -29,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.REBUILD_TAG || github.ref }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -38,11 +35,11 @@ jobs:
       - run: npm ci
       - run: npm run verify:web
       - run: npm test
-      - if: env.REBUILD_TAG != '' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+      - if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         env:
           CITEREV_WINDOWS_ZIP_ONLY: '1'
         run: npm run make -- --platform=${{ matrix.platform }} --arch=${{ matrix.arch }}
-      - if: env.REBUILD_TAG != '' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+      - if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
           set -eu
@@ -65,7 +62,7 @@ jobs:
             lipo "$app/Contents/MacOS/$binary" -verify_arch "${arch/x64/x86_64}"
             cp "$file" "release/CiteRev-macOS-$arch-$version.dmg"
           fi
-      - if: env.REBUILD_TAG != '' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+      - if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@v4
         with:
           name: CiteRev-${{ matrix.platform }}-${{ matrix.arch }}
@@ -73,7 +70,7 @@ jobs:
           compression-level: 0
           if-no-files-found: error
   publish:
-    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Cross-build v2.0.0 from the verified tag on Intel macOS'))
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: desktop
     runs-on: ubuntu-latest
     permissions:
@@ -81,7 +78,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.REBUILD_TAG || github.ref }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
@@ -94,7 +91,7 @@ jobs:
         run: |
           set -eu
           version=$(node -p "require('./package.json').version")
-          tag="${REBUILD_TAG:-$GITHUB_REF_NAME}"
+          tag="$GITHUB_REF_NAME"
           test "$tag" = "v$version"
           node -e "if(require('./web-source.json').sourceDirty !== false) process.exit(1)"
           cd release
