@@ -4,12 +4,12 @@
 @media print{
   @page review-issues{
     size:A4;margin:22mm 16mm 16mm;
-    @top-left{content:"CiteRev · 引用审查App";background:url("logo.png") no-repeat left center / 6mm 6mm;padding-left:8mm;vertical-align:middle;font:9pt Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#657184}
+    @top-left{content:"CiteRev · 引用审查App";background:url("../logo.png") no-repeat left center / 6mm 6mm;padding-left:8mm;vertical-align:middle;font:9pt Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#657184}
     @bottom-center{content:"第 " counter(page) " 页 / 共 " counter(pages) " 页";font:8pt Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#657184}
   }
   @page review-issues-en{
     size:A4;margin:22mm 16mm 16mm;
-    @top-left{content:"CiteRev";background:url("logo.png") no-repeat left center / 6mm 6mm;padding-left:8mm;vertical-align:middle;font:9pt Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#657184}
+    @top-left{content:"CiteRev";background:url("../logo.png") no-repeat left center / 6mm 6mm;padding-left:8mm;vertical-align:middle;font:9pt Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#657184}
     @bottom-center{content:"Page " counter(page) " of " counter(pages);font:8pt Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#657184}
   }
   body.review-export-active{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:0!important;background:#fff!important}

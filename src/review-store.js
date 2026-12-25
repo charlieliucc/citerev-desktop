@@ -2,7 +2,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { createHash, randomUUID } = require('node:crypto');
-const { validate: validateProfile } = require('../web/rule-profile');
+const { validate: validateProfile } = require('../web/js/rule-profile');
 const MAX_FILE = 64 * 1024 * 1024, MAX_RECORD = 32 * 1024 * 1024;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const validSource = value => typeof value === 'string' && /^sha256:[a-f0-9]{64}$/.test(value);

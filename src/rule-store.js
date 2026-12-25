@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const contract = require('../web/rule-profile.js');
+const contract = require('../web/js/rule-profile.js');
 class RuleStore {
   constructor(userData) { this.directory = path.join(userData, 'Rules'); this.activeFile = path.join(userData, 'activeCitationRuleProfile'); fs.mkdirSync(this.directory, { recursive: true }); }
   profiles() {

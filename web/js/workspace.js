@@ -195,7 +195,7 @@
     };
     sloganTimer = setTimeout(tick, 320);
   }
-  const engineReady = window.CitationReportEngine?.parseDocx ? Promise.resolve() : new Promise((resolve, reject) => { const script = document.createElement('script'); script.src = 'report-engine.js?v=20261019-review-session1'; script.onload = resolve; script.onerror = () => reject(new Error('Word 解析模块加载失败')); document.head.appendChild(script); });
+  const engineReady = window.CitationReportEngine?.parseDocx ? Promise.resolve() : new Promise((resolve, reject) => { const script = document.createElement('script'); script.src = 'js/report-engine.js?v=20261019-review-session1'; script.onload = resolve; script.onerror = () => reject(new Error('Word 解析模块加载失败')); document.head.appendChild(script); });
   let doc = { fileName: '', sourceType: 'paste', fullText: '', fullHtml: '', bodyText: '', referencesText: '', referencesHtml: '', bodyBlocks: [], referenceBlocks: [], hasPageInfo: false, pdfBytes: null, docxBytes: null, docxToken: null, pageCount: 0, pageLabels: null };
   let framePdfSent = false, documentRevision = 0, inputDirty = false, sourceRestoreMissing = false, completedReview=null;
   let importAbort=null,previewViewer=null,previewElement=null,pendingImport=null,importFeedback=null,retryImport=null,importTask=null;

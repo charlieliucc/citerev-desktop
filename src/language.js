@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
-const i18n=require('../web/i18n');
+const i18n=require('../web/js/i18n');
 class LanguagePreferences{
   constructor(directory,languages){
     this.file=path.join(directory,'interface-language.json');this.locale=i18n.preferred(languages);this.saved=false;

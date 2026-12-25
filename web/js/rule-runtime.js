@@ -86,7 +86,7 @@
       const texts = { reference: blocks.map(b => String(b.text || '')), inTextStructural: citations.map(c => String(c.raw || '')), inTextStyle: citations.map(c => String(c.raw || '')) };
       if (JSON.stringify(texts).length > 4000000 || blocks.length + citations.length > 20000) throw new Error('文档过大，请分段执行自定义规则检查。');
       evaluated = await new Promise((resolve, reject) => {
-        const worker = new Worker(new URL('rule-worker.js', document.baseURI));
+        const worker = new Worker(new URL('js/rule-worker.js', document.baseURI));
         let settled=false;
         const cancel=()=>finish(Object.assign(new Error('规则分析已取消。'),{name:'AbortError'}));
         const finish = (error, result) => { if(settled)return;settled=true;pending.delete(cancel);clearTimeout(timer); worker.terminate(); error ? reject(error instanceof Error?error:new Error(error)) : resolve(result); };

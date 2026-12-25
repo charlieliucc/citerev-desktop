@@ -16,7 +16,7 @@
   let pdfjsPromise;
   function loadPdfJs() {
     if (!pdfjsPromise) {
-      pdfjsPromise = import('./vendor/pdfjs/pdf.mjs?v=20260912-pdf-reader1').then(pdfjs => {
+      pdfjsPromise = import('../vendor/pdfjs/pdf.mjs?v=20260912-pdf-reader1').then(pdfjs => {
         pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.mjs?v=20260912-pdf-reader1', document.baseURI).href;
         return pdfjs;
       });

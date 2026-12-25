@@ -84,7 +84,7 @@
       },0);
       if(typeof Worker==='undefined'){fallback();return;}
       try{
-        worker=new Worker(new URL('./analysis-worker.js?v='+ANALYSIS_VERSION,document.baseURI));
+        worker=new Worker(new URL('./js/analysis-worker.js?v='+ANALYSIS_VERSION,document.baseURI));
         worker.onmessage=event=>{
           if(settled||event.data.id!==id)return;
           if(event.data.stage){onStage?.(event.data.stage);return;}

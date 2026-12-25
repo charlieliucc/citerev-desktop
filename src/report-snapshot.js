@@ -3,8 +3,8 @@
 // Review options and reference systems are validated against the structures declared by the
 // shared Web modules, so the exported PDF keeps the same mode notes, system hint and citation
 // counts the page shows. Every field added by Web 1.3 stays optional for older reports.
-const { names: systemNames } = require('../web/consistency-engine');
-const review = require('../web/review-modes');
+const { names: systemNames } = require('../web/js/consistency-engine');
+const review = require('../web/js/review-modes');
 const REVIEW_MODES = new Set(Object.keys(review.modes));
 const REVIEW_CHECKS = new Set(review.checks.map(check => check.id));
 function normalizeSnapshot(data) {

@@ -6,7 +6,7 @@
   const request=input=>api.reviewRequest(input),clone=value=>structuredClone(value),frame=document.getElementById('workspaceFrame');
   let active=null,source=null,keys=new Set(),dirty=false,saving=null,suspended=0,mutation=0,loading=0,importing=false;
   review.setPersistence(false);
-  const css=document.createElement('link');css.rel='stylesheet';css.href='desktop-review.css';document.head.append(css);
+  const css=document.createElement('link');css.rel='stylesheet';css.href='css/desktop-review.css';document.head.append(css);
   const actions=document.createElement('div');actions.className='desktop-review-actions';
   const saveButton=document.createElement('button');saveButton.id='desktopSaveReview';saveButton.type='button';saveButton.className='workspace-btn';saveButton.textContent='保存审查进度';
   const status=document.createElement('span');status.id='desktopReviewStatus';status.className='desktop-review-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');saveButton.setAttribute('aria-describedby',status.id);actions.append(saveButton,status);(document.getElementById('workspaceReviewMenuGroup')||document.querySelector('.workspace-menu-content')||document.querySelector('.workspace-top')).append(actions);
